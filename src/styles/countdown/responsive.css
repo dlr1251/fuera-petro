@@ -1,6 +1,422 @@
 /* ============================================
    COUNTDOWN RESPONSIVE DESIGN
+   Mobile-first: base styles in other files,
+   scaling up here.
    ============================================ */
+
+/* ============================================
+   SMALL DEVICES (640px+)
+   ============================================ */
+
+@media (min-width: 640px) {
+  .countdown-container {
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-xl);
+  }
+
+  .countdown-title {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .countdown-timer {
+    gap: var(--space-3);
+  }
+
+  .time-segment {
+    min-width: 100px;
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .time-value {
+    font-size: var(--text-2xl);
+  }
+
+  .time-label {
+    font-size: var(--text-sm);
+  }
+
+  .time-format-segment {
+    padding: var(--space-8) var(--space-6);
+    min-width: 320px;
+  }
+
+  .time-text {
+    font-size: var(--text-xl);
+  }
+
+  .countdown-display-wrapper {
+    min-height: 160px;
+  }
+
+  .format-label {
+    display: inline;
+  }
+}
+
+/* ============================================
+   MEDIUM DEVICES (768px+)
+   ============================================ */
+
+@media (min-width: 768px) {
+  .countdown-container {
+    padding: var(--space-6);
+  }
+
+  .countdown-title {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-5);
+  }
+
+  .countdown-timer {
+    gap: var(--space-4);
+  }
+
+  .time-segment {
+    min-width: 120px;
+    padding: var(--space-6) var(--space-5);
+    box-shadow:
+      var(--shadow-glass),
+      0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  }
+
+  .time-segment:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow:
+      var(--shadow-xl),
+      0 12px 40px 0 rgba(31, 38, 135, 0.2);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .time-segment::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    transition: left 0.5s;
+  }
+
+  .time-segment:hover::before {
+    left: 100%;
+  }
+
+  .time-value {
+    font-size: var(--text-3xl);
+  }
+
+  .time-label {
+    font-size: var(--text-base);
+    margin-top: var(--space-2);
+  }
+
+  .time-format-segment {
+    min-width: 400px;
+    padding: var(--space-10) var(--space-8);
+  }
+
+  .time-text {
+    font-size: var(--text-2xl);
+  }
+
+  .countdown-display-wrapper {
+    min-height: 200px;
+    margin-bottom: var(--space-4);
+  }
+
+  /* Toolbar desktop layout */
+  .toolbar-buttons {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}
+
+/* ============================================
+   LARGE DEVICES (1024px+)
+   ============================================ */
+
+@media (min-width: 1024px) {
+  .countdown-container {
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .countdown-title {
+    font-size: var(--text-4xl);
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .countdown-timer {
+    gap: var(--space-5);
+  }
+
+  .time-segment {
+    min-width: 140px;
+    padding: var(--space-7) var(--space-6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow:
+      var(--shadow-glass),
+      0 8px 32px 0 rgba(31, 38, 135, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .time-value {
+    font-size: var(--text-4xl);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .time-label {
+    font-size: var(--text-lg);
+  }
+
+  .time-format-segment {
+    min-width: 500px;
+    padding: var(--space-12) var(--space-10);
+  }
+
+  .time-text {
+    font-size: var(--text-3xl);
+  }
+
+  .format-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+/* ============================================
+   EXTRA LARGE DEVICES (1280px+)
+   ============================================ */
+
+@media (min-width: 1280px) {
+  .countdown-container {
+    padding: var(--space-8);
+  }
+
+  .time-segment {
+    min-width: 160px;
+  }
+}
+
+/* ============================================
+   FORMAT-SPECIFIC MOBILE OVERRIDES
+   ============================================ */
+
+@media (max-width: 639px) {
+  /* Timeline */
+  .timeline-stats {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .timeline-stat {
+    padding: var(--space-3);
+  }
+
+  /* Circular */
+  .circular-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  /* Percentage */
+  .percentage-circle-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+
+  .percentage-value {
+    font-size: var(--text-3xl);
+  }
+
+  .percentage-label {
+    font-size: var(--text-base);
+  }
+
+  /* Calendar */
+  .calendar-grid {
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    max-height: 350px;
+    gap: var(--space-1);
+  }
+
+  .calendar-header {
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: stretch;
+    padding: var(--space-3);
+  }
+
+  .calendar-summary {
+    align-items: flex-start;
+  }
+
+  .calendar-title {
+    font-size: var(--text-base);
+  }
+
+  /* Clocks */
+  .clock-container {
+    width: 240px;
+    height: 240px;
+  }
+
+  .digital-display {
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .segment-value {
+    font-size: var(--text-2xl);
+  }
+
+  .digital-separator {
+    font-size: var(--text-2xl);
+  }
+
+  /* Compact */
+  .compact-value {
+    font-size: var(--text-4xl);
+  }
+
+  .compact-unit {
+    font-size: var(--text-xl);
+  }
+
+  .compact-secondary {
+    font-size: var(--text-xl);
+  }
+
+  /* Expanded */
+  .expanded-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .expanded-card {
+    padding: var(--space-4);
+  }
+
+  .card-title {
+    font-size: var(--text-base);
+  }
+
+  /* Particles */
+  .countdown-particles {
+    height: 350px;
+  }
+
+  .particles-value {
+    font-size: var(--text-4xl);
+  }
+
+  .particles-label {
+    font-size: var(--text-lg);
+  }
+
+  .particles-secondary {
+    font-size: var(--text-xl);
+  }
+
+  /* Text */
+  .countdown-text {
+    padding: var(--space-3);
+  }
+
+  .text-content {
+    font-size: var(--text-lg);
+  }
+
+  /* Progress bars */
+  .countdown-progress-bars {
+    padding: var(--space-3);
+  }
+
+  .progress-bar-item {
+    margin-bottom: var(--space-4);
+  }
+
+  /* Percentage stats */
+  .percentage-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   TOOLBAR MOBILE OVERRIDES
+   ============================================ */
+
+@media (max-width: 767px) {
+  .toolbar-shell {
+    padding: var(--space-3);
+  }
+
+  .toolbar-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .toolbar-meta {
+    display: none;
+  }
+
+  .toolbar-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .toolbar-button {
+    padding: var(--space-2);
+    min-height: 52px;
+  }
+
+  .toolbar-button-label {
+    font-size: 0.65rem;
+  }
+
+  .category-trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dropdown-menu {
+    left: 0;
+    right: 0;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .toolbar-shell {
+    padding: var(--space-2);
+  }
+
+  .toolbar-header {
+    padding: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .toolbar-button {
+    min-height: 48px;
+  }
+
+  .toolbar-button-icon {
+    font-size: var(--text-xl);
+  }
+
+  .toolbar-button-label {
+    font-size: 0.6rem;
+  }
+}
 
 /* ============================================
    REDUCED MOTION SUPPORT
@@ -20,530 +436,12 @@
   .countdown-timer,
   .format-buttons,
   .copy-button {
-    animation: fadeIn 0.3s ease-out;
+    animation: fadeIn 0.2s ease-out;
   }
 
   .time-segment:hover,
   .format-button:hover,
   .copy-button:hover {
     transform: none;
-  }
-}
-
-/* ============================================
-   MOBILE FIRST - BASE STYLES ABOVE
-   ============================================ */
-
-/* Small devices (640px and up) */
-@media (min-width: 640px) {
-  .countdown-container {
-    padding: var(--space-6);
-  }
-
-  .countdown-title {
-    font-size: var(--text-3xl);
-    margin-bottom: var(--space-6);
-  }
-
-  .countdown-timer {
-    gap: var(--space-5);
-  }
-
-  .time-segment {
-    min-width: 120px;
-    padding: var(--space-7) var(--space-6);
-  }
-
-  .time-value {
-    font-size: var(--text-3xl);
-  }
-
-  .time-label {
-    font-size: var(--text-base);
-  }
-
-  .time-format-segment {
-    min-width: 320px;
-    padding: var(--space-10) var(--space-12);
-  }
-
-  .time-text {
-    font-size: var(--text-2xl);
-  }
-
-  .format-buttons {
-    gap: var(--space-4);
-  }
-
-  .format-button {
-    padding: var(--space-4) var(--space-8);
-    font-size: var(--text-base);
-    min-width: 140px;
-  }
-
-  .format-label {
-    display: inline;
-  }
-}
-
-/* Medium devices (768px and up) */
-@media (min-width: 768px) {
-  .countdown-title {
-    font-size: var(--text-3xl);
-    margin-bottom: var(--space-6);
-  }
-
-  .countdown-timer {
-    gap: var(--space-6);
-  }
-
-  .time-segment {
-    min-width: 140px;
-    padding: var(--space-8) var(--space-7);
-  }
-
-  .time-value {
-    font-size: var(--text-3xl);
-  }
-
-  .time-label {
-    font-size: var(--text-lg);
-    margin-top: var(--space-3);
-  }
-
-  .time-format-segment {
-    min-width: 400px;
-    padding: var(--space-12) var(--space-16);
-  }
-
-  .time-text {
-    font-size: var(--text-3xl);
-  }
-
-  .format-button {
-    padding: var(--space-4) var(--space-10);
-    min-width: 160px;
-  }
-}
-
-/* Large devices (1024px and up) */
-@media (min-width: 1024px) {
-  .countdown-title {
-    font-size: var(--text-4xl);
-  }
-
-  .countdown-timer {
-    gap: var(--space-8);
-  }
-
-  .time-segment {
-    min-width: 160px;
-    padding: var(--space-10) var(--space-8);
-  }
-
-  .time-value {
-    font-size: var(--text-4xl);
-  }
-
-  .time-label {
-    font-size: var(--text-xl);
-  }
-
-  .time-format-segment {
-    min-width: 500px;
-    padding: var(--space-16) var(--space-20);
-  }
-
-  .time-text {
-    font-size: var(--text-4xl);
-  }
-
-  .format-categories-header {
-    flex-direction: row;
-    gap: var(--space-4);
-  }
-
-  .nav-container {
-    gap: var(--space-2);
-  }
-
-  .nav-tab {
-    min-width: 110px;
-  }
-
-  .format-grid {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  }
-
-  .format-bar-container-compact {
-    padding: var(--space-2.5) var(--space-4);
-  }
-
-  .format-bar-container-compact .category-trigger {
-    min-width: 150px;
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--text-sm);
-  }
-
-  .format-bar-container-compact .format-button {
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--text-sm);
-    min-height: 36px;
-  }
-}
-
-/* Extra large devices (1280px and up) */
-@media (min-width: 1280px) {
-  .countdown-container {
-    padding: var(--space-8);
-  }
-
-  .time-segment {
-    min-width: 180px;
-  }
-
-  .format-selector-modern {
-    padding: var(--space-8);
-  }
-
-  .nav-tab {
-    min-width: 120px;
-    min-height: 65px;
-  }
-
-  .format-bar-container-compact {
-    padding: var(--space-3) var(--space-5);
-  }
-
-  .format-bar-container-compact .category-trigger {
-    min-width: 160px;
-    padding: var(--space-2.5) var(--space-4);
-    font-size: var(--text-sm);
-  }
-
-  .format-bar-container-compact .format-button {
-    padding: var(--space-2.5) var(--space-3.5);
-    font-size: var(--text-sm);
-    min-height: 40px;
-  }
-}
-
-/* ============================================
-   MOBILE SPECIFIC RESPONSIVE DESIGN
-   ============================================ */
-
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-  .format-bar {
-    margin: var(--space-3) auto 0;
-    padding: 0 var(--space-2);
-  }
-
-  .format-bar-container {
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-3);
-  }
-
-  .format-bar-compact {
-    margin: var(--space-2) auto 0;
-    padding: 0 var(--space-2);
-  }
-
-  .format-bar-container-compact {
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-2);
-  }
-
-  .category-trigger {
-    min-width: 100%;
-  }
-
-  .format-bar-container-compact .category-trigger {
-    min-width: 100%;
-  }
-
-  .format-options {
-    justify-content: center;
-    width: 100%;
-  }
-
-  .dropdown-menu {
-    position: static;
-    margin-top: var(--space-2);
-    animation: none;
-  }
-
-  /* Format categories responsive */
-  .format-categories {
-    gap: var(--space-1);
-  }
-
-  .category-tab {
-    font-size: var(--text-xs);
-    padding: var(--space-1) var(--space-2);
-  }
-
-  .timeline-stats {
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .circular-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .percentage-circle-wrapper {
-    width: 240px;
-    height: 240px;
-  }
-
-  .percentage-value {
-    font-size: var(--text-4xl);
-  }
-
-  .calendar-grid {
-    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-    max-height: 400px;
-  }
-
-  .clock-container {
-    width: 250px;
-    height: 250px;
-  }
-
-  .digital-display {
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-4);
-  }
-
-  .segment-value {
-    font-size: var(--text-3xl);
-  }
-
-  .compact-value {
-    font-size: var(--text-4xl);
-  }
-
-  .expanded-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .particles-value {
-    font-size: var(--text-5xl);
-  }
-
-  .countdown-particles {
-    height: 400px;
-  }
-
-  /* Modern Navigation Responsive */
-  .format-categories-header {
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-3);
-  }
-
-  .category-header-item {
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--text-xs);
-  }
-
-  .category-header-icon {
-    font-size: var(--text-base);
-  }
-
-  .nav-container {
-    flex-wrap: wrap;
-    gap: var(--space-1);
-    padding: var(--space-1);
-  }
-
-  .nav-tab {
-    min-width: 80px;
-    min-height: 50px;
-    padding: var(--space-2) var(--space-3);
-  }
-
-  .nav-icon {
-    font-size: var(--text-lg);
-  }
-
-  .nav-label {
-    font-size: 10px;
-  }
-
-  .format-options-panel {
-    padding: var(--space-4);
-  }
-
-  .panel-header {
-    margin-bottom: var(--space-4);
-  }
-
-  .panel-title {
-    font-size: var(--text-base);
-  }
-
-  .format-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-
-  .format-option {
-    min-height: 100px;
-    padding: var(--space-4);
-  }
-
-  .option-icon {
-    font-size: var(--text-xl);
-  }
-
-  .option-label {
-    font-size: var(--text-sm);
-  }
-
-  .option-description {
-    font-size: var(--text-xs);
-  }
-}
-
-@media (max-width: 480px) {
-  .format-bar-container {
-    padding: var(--space-2);
-  }
-
-  .format-bar-container-compact {
-    padding: var(--space-1.5);
-    gap: var(--space-1.5);
-  }
-
-  .format-bar-container-compact::after {
-    display: none; /* Hide separator on mobile */
-  }
-
-  .format-options {
-    gap: var(--space-1);
-  }
-
-  .format-button {
-    padding: var(--space-2);
-    font-size: var(--text-xs);
-  }
-
-  .format-bar-container-compact .format-button {
-    padding: var(--space-1) var(--space-1.5);
-    font-size: 10px;
-    min-height: 30px;
-    border-radius: var(--radius-sm);
-  }
-
-  .format-bar-container-compact .category-trigger {
-    min-width: 120px;
-    padding: var(--space-1) var(--space-2);
-    font-size: 10px;
-  }
-}
-
-/* ============================================
-   TABLET RESPONSIVE DESIGN
-   ============================================ */
-
-@media (min-width: 641px) and (max-width: 1023px) {
-  .format-categories-header {
-    gap: var(--space-3);
-  }
-
-  .nav-container {
-    gap: var(--space-2);
-  }
-
-  .format-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .format-bar-container-compact {
-    padding: var(--space-2) var(--space-3);
-  }
-
-  .format-bar-container-compact .category-trigger {
-    min-width: 130px;
-  }
-
-  .format-bar-container-compact .format-button {
-    padding: var(--space-1.5) var(--space-2);
-    font-size: 11px;
-  }
-}
-
-/* ============================================
-   DESKTOP RESPONSIVE DESIGN
-   ============================================ */
-
-@media (min-width: 1024px) {
-  .format-categories-header {
-    flex-direction: row;
-    gap: var(--space-4);
-  }
-
-  .nav-container {
-    gap: var(--space-2);
-  }
-
-  .nav-tab {
-    min-width: 110px;
-  }
-
-  .format-grid {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  }
-
-  .format-bar-container-compact {
-    padding: var(--space-2.5) var(--space-4);
-  }
-
-  .format-bar-container-compact .category-trigger {
-    min-width: 150px;
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--text-sm);
-  }
-
-  .format-bar-container-compact .format-button {
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--text-sm);
-    min-height: 36px;
-  }
-}
-
-/* ============================================
-   ULTRA-WIDE RESPONSIVE DESIGN
-   ============================================ */
-
-@media (min-width: 1280px) {
-  .format-selector-modern {
-    padding: var(--space-8);
-  }
-
-  .nav-tab {
-    min-width: 120px;
-    min-height: 65px;
-  }
-
-  .format-bar-container-compact {
-    padding: var(--space-3) var(--space-5);
-  }
-
-  .format-bar-container-compact .category-trigger {
-    min-width: 160px;
-    padding: var(--space-2.5) var(--space-4);
-    font-size: var(--text-sm);
-  }
-
-  .format-bar-container-compact .format-button {
-    padding: var(--space-2.5) var(--space-3.5);
-    font-size: var(--text-sm);
-    min-height: 40px;
   }
 }
