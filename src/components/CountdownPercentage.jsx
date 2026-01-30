@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
 import { calculatePercentage, getStatistics } from '../utils/countdownUtils';
 
-const CountdownPercentage = () => {
-  const percentage = useMemo(() => calculatePercentage(), []);
-  const stats = useMemo(() => getStatistics(), []);
+const CountdownPercentage = ({ targetDate, startDate }) => {
+  const percentage = useMemo(() => calculatePercentage(targetDate, startDate), [targetDate, startDate]);
+  const stats = useMemo(() => getStatistics(targetDate, startDate), [targetDate, startDate]);
 
   const radius = 120;
   const circumference = 2 * Math.PI * radius;

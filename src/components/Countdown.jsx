@@ -15,16 +15,46 @@ import CountdownCompact from './CountdownCompact';
 import CountdownExpanded from './CountdownExpanded';
 import CountdownParticles from './CountdownParticles';
 
-const TARGET_DATE = '2026-08-07';
+const COUNTDOWN_TARGETS = [
+  {
+    id: 'presidencia',
+    label: 'Presidencia',
+    targetDate: '2026-08-07',
+    startDate: '2022-08-07',
+    title: 'Al gobierno Petro le faltan...',
+  },
+  {
+    id: 'legislatura',
+    label: 'Legislatura',
+    targetDate: '2026-07-20',
+    startDate: '2022-07-20',
+    title: 'A esta legislatura le faltan...',
+  },
+  {
+    id: 'elecciones-legislativas',
+    label: 'Elecciones Congreso',
+    targetDate: '2026-03-08',
+    startDate: '2022-03-13',
+    title: 'Para elecciones legislativas faltan...',
+  },
+  {
+    id: 'elecciones-presidenciales',
+    label: 'Elecciones Presidente',
+    targetDate: '2026-05-31',
+    startDate: '2022-05-29',
+    title: 'Para elecciones presidenciales faltan...',
+  },
+];
 
 const Countdown = () => {
+  const [selectedTarget, setSelectedTarget] = useState(COUNTDOWN_TARGETS[0]);
   const [selectedFormat, setSelectedFormat] = useState('default');
   const [copyMessage, setCopyMessage] = useState('');
   const formatRef = useRef(null);
   const previousTimeRef = useRef(null);
 
   const calculateTimeLeft = useCallback(() => {
-    const difference = +new Date(TARGET_DATE) - +new Date();
+    const difference = +new Date(selectedTarget.targetDate) - +new Date();
     let timeLeft = {};
 
     if (difference > 0) {
@@ -40,9 +70,15 @@ const Countdown = () => {
     }
 
     return timeLeft;
-  }, []);
+  }, [selectedTarget]);
 
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+  useEffect(() => {
+    // Recalculate immediately when target changes
+    previousTimeRef.current = null;
+    setTimeLeft(calculateTimeLeft());
+  }, [selectedTarget, calculateTimeLeft]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -61,7 +97,7 @@ const Countdown = () => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [calculateTimeLeft]);
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -88,13 +124,19 @@ const Countdown = () => {
     }
   }, [selectedFormat]);
 
+  const handleTargetChange = useCallback((target) => {
+    if (target.id !== selectedTarget.id) {
+      setSelectedTarget(target);
+    }
+  }, [selectedTarget]);
+
   const handleCopy = useCallback(async () => {
     try {
       const formatElement = formatRef.current?.querySelector('.time-format-segment');
       const defaultElement = formatRef.current?.querySelector('.countdown-timer');
-      
+
       let textToCopy = '';
-      
+
       if (formatElement) {
         textToCopy = formatElement.innerText;
       } else if (defaultElement) {
@@ -130,48 +172,51 @@ const Countdown = () => {
 
   const formatCategories = {
     basic: {
-      label: '⏱️ Básico',
+      label: 'Basico',
       description: 'Formatos simples y directos',
       formats: [
         { id: 'default', label: 'Completo', icon: '📅' },
-        { id: 'days', label: 'Días', icon: '📆' },
+        { id: 'days', label: 'Dias', icon: '📆' },
         { id: 'hours', label: 'Horas', icon: '🕐' },
         { id: 'compact', label: 'Compacto', icon: '📏' },
       ],
     },
     graphics: {
-      label: '📊 Gráficos',
+      label: 'Graficos',
       description: 'Visualizaciones avanzadas',
       formats: [
         { id: 'timeline', label: 'Timeline', icon: '📈' },
         { id: 'progress-bars', label: 'Barras', icon: '📊' },
-        { id: 'circular', label: 'Círculos', icon: '⭕' },
+        { id: 'circular', label: 'Circulos', icon: '⭕' },
         { id: 'percentage', label: 'Porcentaje', icon: '📈' },
       ],
     },
     advanced: {
-      label: '⚡ Avanzado',
+      label: 'Avanzado',
       description: 'Herramientas especializadas',
       formats: [
         { id: 'calendar', label: 'Calendario', icon: '📅' },
-        { id: 'analog-clock', label: 'Reloj Analógico', icon: '🕰️' },
+        { id: 'analog-clock', label: 'Reloj Analogico', icon: '🕰️' },
         { id: 'digital-clock', label: 'Reloj Digital', icon: '🕒' },
         { id: 'expanded', label: 'Expandido', icon: '🔍' },
       ],
     },
     fun: {
-      label: '🎨 Creativo',
+      label: 'Creativo',
       description: 'Formatos divertidos',
       formats: [
-        { id: 'particles', label: 'Partículas', icon: '✨' },
+        { id: 'particles', label: 'Particulas', icon: '✨' },
         { id: 'text', label: 'Texto Creativo', icon: '📝' },
         { id: 'seconds', label: 'Segundos', icon: '⚡' },
       ],
     },
   };
 
+  const targetDate = selectedTarget.targetDate;
+  const startDate = selectedTarget.startDate;
+
   const renderFormat = () => {
-    const baseProps = { 
+    const baseProps = {
       'aria-live': 'polite',
       'aria-atomic': 'true'
     };
@@ -180,24 +225,24 @@ const Countdown = () => {
       case 'days':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownDays 
-              days={Math.floor((+new Date(TARGET_DATE) - +new Date()) / (1000 * 60 * 60 * 24))} 
+            <CountdownDays
+              days={Math.floor((+new Date(targetDate) - +new Date()) / (1000 * 60 * 60 * 24))}
             />
           </div>
         );
       case 'seconds':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownSeconds 
-              seconds={Math.floor((+new Date(TARGET_DATE) - +new Date()) / 1000)} 
+            <CountdownSeconds
+              seconds={Math.floor((+new Date(targetDate) - +new Date()) / 1000)}
             />
           </div>
         );
       case 'hours':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownHours 
-              hours={Math.floor((+new Date(TARGET_DATE) - +new Date()) / (1000 * 60 * 60))} 
+            <CountdownHours
+              hours={Math.floor((+new Date(targetDate) - +new Date()) / (1000 * 60 * 60))}
             />
           </div>
         );
@@ -210,31 +255,31 @@ const Countdown = () => {
       case 'timeline':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownTimeline timeLeft={timeLeft} />
+            <CountdownTimeline timeLeft={timeLeft} targetDate={targetDate} startDate={startDate} />
           </div>
         );
       case 'progress-bars':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownProgressBars timeLeft={timeLeft} />
+            <CountdownProgressBars timeLeft={timeLeft} targetDate={targetDate} startDate={startDate} />
           </div>
         );
       case 'circular':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownCircular timeLeft={timeLeft} />
+            <CountdownCircular timeLeft={timeLeft} targetDate={targetDate} startDate={startDate} />
           </div>
         );
       case 'percentage':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownPercentage />
+            <CountdownPercentage targetDate={targetDate} startDate={startDate} />
           </div>
         );
       case 'calendar':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownCalendar />
+            <CountdownCalendar targetDate={targetDate} />
           </div>
         );
       case 'analog-clock':
@@ -246,19 +291,19 @@ const Countdown = () => {
       case 'digital-clock':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownDigitalClock />
+            <CountdownDigitalClock targetDate={targetDate} />
           </div>
         );
       case 'compact':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownCompact timeLeft={timeLeft} />
+            <CountdownCompact timeLeft={timeLeft} targetDate={targetDate} />
           </div>
         );
       case 'expanded':
         return (
           <div ref={formatRef} {...baseProps}>
-            <CountdownExpanded timeLeft={timeLeft} />
+            <CountdownExpanded timeLeft={timeLeft} targetDate={targetDate} startDate={startDate} />
           </div>
         );
       case 'particles':
@@ -269,7 +314,7 @@ const Countdown = () => {
         );
       default:
         return (
-          <div 
+          <div
             ref={formatRef}
             className="countdown-timer"
             role="timer"
@@ -278,8 +323,8 @@ const Countdown = () => {
             aria-label="Cuenta regresiva completa"
           >
             {Object.keys(timeLeft).map(interval => (
-              <div 
-                key={interval} 
+              <div
+                key={interval}
                 className="time-segment"
                 aria-label={`${timeLeft[interval]} ${interval}`}
               >
@@ -296,8 +341,25 @@ const Countdown = () => {
 
   return (
     <div className="countdown-container" role="main">
+      {/* Countdown Target Selector */}
+      <nav className="target-selector" role="tablist" aria-label="Selector de cuenta regresiva">
+        {COUNTDOWN_TARGETS.map((target) => (
+          <button
+            key={target.id}
+            className={`target-tab ${selectedTarget.id === target.id ? 'active' : ''}`}
+            onClick={() => handleTargetChange(target)}
+            role="tab"
+            aria-selected={selectedTarget.id === target.id}
+            aria-controls="countdown-display"
+            type="button"
+          >
+            {target.label}
+          </button>
+        ))}
+      </nav>
+
       <h1 className="countdown-title">
-        Al gobierno Petro le faltan...
+        {selectedTarget.title}
       </h1>
 
       {/* Shadcn-inspired Format Toolbar */}
@@ -312,39 +374,32 @@ const Countdown = () => {
                 aria-haspopup="menu"
                 type="button"
               >
-                <span className="category-trigger-icon" aria-hidden="true">
-                  {formatCategories[selectedCategory].label.split(' ')[0]}
-                </span>
                 <span className="category-trigger-text">
-                  {formatCategories[selectedCategory].label.split(' ')[1] || formatCategories[selectedCategory].label}
+                  {formatCategories[selectedCategory].label}
                 </span>
                 <span className="dropdown-arrow" aria-hidden="true">▼</span>
               </button>
 
               {isDropdownOpen && (
                 <div className="dropdown-menu" role="menu">
-                  {Object.entries(formatCategories).map(([categoryKey, category]) => {
-                    const [icon, label] = category.label.split(' ');
-                    return (
-                      <button
-                        key={categoryKey}
-                        className={`dropdown-item ${selectedCategory === categoryKey ? 'active' : ''}`}
-                        role="menuitemradio"
-                        aria-checked={selectedCategory === categoryKey}
-                        onClick={() => {
-                          setSelectedCategory(categoryKey);
-                          setIsDropdownOpen(false);
-                        }}
-                        type="button"
-                      >
-                        <span className="dropdown-icon" aria-hidden="true">{icon}</span>
-                        <div className="dropdown-copy">
-                          <span className="dropdown-text">{label || category.label}</span>
-                          <span className="dropdown-description">{category.description}</span>
-                        </div>
-                      </button>
-                    );
-                  })}
+                  {Object.entries(formatCategories).map(([categoryKey, category]) => (
+                    <button
+                      key={categoryKey}
+                      className={`dropdown-item ${selectedCategory === categoryKey ? 'active' : ''}`}
+                      role="menuitemradio"
+                      aria-checked={selectedCategory === categoryKey}
+                      onClick={() => {
+                        setSelectedCategory(categoryKey);
+                        setIsDropdownOpen(false);
+                      }}
+                      type="button"
+                    >
+                      <div className="dropdown-copy">
+                        <span className="dropdown-text">{category.label}</span>
+                        <span className="dropdown-description">{category.description}</span>
+                      </div>
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
@@ -379,8 +434,8 @@ const Countdown = () => {
       </section>
 
       {/* Countdown Display */}
-      <div className="countdown-display-wrapper">
-        <div className="format-transition-container" key={selectedFormat}>
+      <div className="countdown-display-wrapper" id="countdown-display" role="tabpanel">
+        <div className="format-transition-container" key={`${selectedTarget.id}-${selectedFormat}`}>
           {renderFormat()}
         </div>
       </div>
@@ -398,7 +453,7 @@ const Countdown = () => {
             setCopyMessage('');
           }
         }}
-        aria-label="Copiar información de la cuenta regresiva al portapapeles"
+        aria-label="Copiar informacion de la cuenta regresiva al portapapeles"
         type="button"
       >
         {copyMessage || 'Copiar al Portapapeles'}

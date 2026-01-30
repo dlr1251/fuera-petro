@@ -1,8 +1,8 @@
 import React from 'react';
 import { getRemainingDays } from '../utils/countdownUtils';
 
-const CountdownCompact = ({ timeLeft }) => {
-  const remainingDays = getRemainingDays();
+const CountdownCompact = ({ timeLeft, targetDate }) => {
+  const remainingDays = getRemainingDays(targetDate);
 
   return (
     <div 

@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
 import { getCalendarData, getRemainingDays } from '../utils/countdownUtils';
 
-const CountdownCalendar = () => {
-  const calendarData = useMemo(() => getCalendarData(), []);
-  const remainingDays = useMemo(() => getRemainingDays(), []);
+const CountdownCalendar = ({ targetDate }) => {
+  const calendarData = useMemo(() => getCalendarData(targetDate), [targetDate]);
+  const remainingDays = useMemo(() => getRemainingDays(targetDate), [targetDate]);
   
   // Mostrar solo los próximos 60 días
   const upcomingDays = useMemo(() => {

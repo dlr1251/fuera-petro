@@ -9,6 +9,12 @@
    ============================================ */
 
 @media (min-width: 640px) {
+  .target-tab {
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-4);
+    min-height: 40px;
+  }
+
   .countdown-container {
     padding: var(--space-5) var(--space-4);
     border-radius: var(--radius-xl);

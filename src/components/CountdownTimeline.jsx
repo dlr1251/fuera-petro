@@ -1,15 +1,15 @@
 import React, { useMemo } from 'react';
 import { calculateTimeLeft, getTotalDays, getRemainingDays, getMilestones } from '../utils/countdownUtils';
 
-const CountdownTimeline = ({ timeLeft }) => {
-  const totalDays = useMemo(() => getTotalDays(), []);
-  const remainingDays = useMemo(() => getRemainingDays(), []);
+const CountdownTimeline = ({ timeLeft, targetDate, startDate }) => {
+  const totalDays = useMemo(() => getTotalDays(targetDate, startDate), [targetDate, startDate]);
+  const remainingDays = useMemo(() => getRemainingDays(targetDate), [targetDate]);
   const progress = useMemo(() => {
     if (totalDays === 0) return 0;
     return ((totalDays - remainingDays) / totalDays) * 100;
   }, [totalDays, remainingDays]);
-  
-  const milestones = useMemo(() => getMilestones(), []);
+
+  const milestones = useMemo(() => getMilestones(targetDate), [targetDate]);
 
   return (
     <div 
@@ -30,7 +30,7 @@ const CountdownTimeline = ({ timeLeft }) => {
         
         <div className="timeline-milestones">
           {milestones.slice(0, 5).map((milestone, index) => {
-            const milestoneProgress = ((milestone.date - new Date('2022-08-07')) / (new Date('2026-08-07') - new Date('2022-08-07'))) * 100;
+            const milestoneProgress = ((milestone.date - new Date(startDate)) / (new Date(targetDate) - new Date(startDate))) * 100;
             const isPassed = milestone.date < new Date();
             
             return (

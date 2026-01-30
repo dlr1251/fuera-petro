@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
 import { getStatistics, calculatePercentage } from '../utils/countdownUtils';
 
-const CountdownExpanded = ({ timeLeft }) => {
-  const stats = useMemo(() => getStatistics(), []);
-  const percentage = useMemo(() => calculatePercentage(), []);
+const CountdownExpanded = ({ timeLeft, targetDate, startDate }) => {
+  const stats = useMemo(() => getStatistics(targetDate, startDate), [targetDate, startDate]);
+  const percentage = useMemo(() => calculatePercentage(targetDate, startDate), [targetDate, startDate]);
 
   return (
     <div 
