@@ -1,12 +1,12 @@
-const TARGET_DATE = '2026-08-07';
-const START_DATE = '2022-08-07'; // Fecha de inicio del gobierno
+const DEFAULT_TARGET_DATE = '2026-08-07';
+const DEFAULT_START_DATE = '2022-08-07'; // Fecha de inicio del gobierno
 
 /**
  * Calcula el tiempo restante hasta la fecha objetivo de manera más precisa
  */
-export const calculateTimeLeft = () => {
+export const calculateTimeLeft = (targetDate = DEFAULT_TARGET_DATE) => {
   const now = new Date();
-  const target = new Date(TARGET_DATE);
+  const target = new Date(targetDate);
   const difference = target - now;
 
   let timeLeft = {};
@@ -65,16 +65,16 @@ export const calculateTimeLeft = () => {
 /**
  * Calcula el porcentaje total completado
  */
-export const calculatePercentage = () => {
+export const calculatePercentage = (targetDate = DEFAULT_TARGET_DATE, startDate = DEFAULT_START_DATE) => {
   const now = +new Date();
-  const start = +new Date(START_DATE);
-  const end = +new Date(TARGET_DATE);
+  const start = +new Date(startDate);
+  const end = +new Date(targetDate);
   const total = end - start;
   const elapsed = now - start;
-  
+
   if (elapsed <= 0) return 0;
   if (elapsed >= total) return 100;
-  
+
   return Math.min(100, Math.max(0, (elapsed / total) * 100));
 };
 
@@ -89,17 +89,17 @@ export const calculateUnitPercentage = (unit, value, maxValue) => {
 /**
  * Obtiene el total de días desde el inicio hasta el fin
  */
-export const getTotalDays = () => {
-  const start = +new Date(START_DATE);
-  const end = +new Date(TARGET_DATE);
+export const getTotalDays = (targetDate = DEFAULT_TARGET_DATE, startDate = DEFAULT_START_DATE) => {
+  const start = +new Date(startDate);
+  const end = +new Date(targetDate);
   return Math.floor((end - start) / (1000 * 60 * 60 * 24));
 };
 
 /**
  * Obtiene los días transcurridos desde el inicio
  */
-export const getElapsedDays = () => {
-  const start = +new Date(START_DATE);
+export const getElapsedDays = (startDate = DEFAULT_START_DATE) => {
+  const start = +new Date(startDate);
   const now = +new Date();
   return Math.floor((now - start) / (1000 * 60 * 60 * 24));
 };
@@ -107,9 +107,9 @@ export const getElapsedDays = () => {
 /**
  * Obtiene los días restantes
  */
-export const getRemainingDays = () => {
+export const getRemainingDays = (targetDate = DEFAULT_TARGET_DATE) => {
   const now = +new Date();
-  const end = +new Date(TARGET_DATE);
+  const end = +new Date(targetDate);
   return Math.floor((end - now) / (1000 * 60 * 60 * 24));
 };
 
@@ -142,11 +142,11 @@ export const getDayName = (dayIndex) => {
 /**
  * Calcula los milestones importantes
  */
-export const getMilestones = () => {
+export const getMilestones = (targetDate = DEFAULT_TARGET_DATE) => {
   const milestones = [];
   const now = new Date();
-  const target = new Date(TARGET_DATE);
-  
+  const target = new Date(targetDate);
+
   // Milestones de años
   for (let year = now.getFullYear(); year <= target.getFullYear(); year++) {
     if (year !== now.getFullYear() && year !== target.getFullYear()) {
@@ -157,7 +157,7 @@ export const getMilestones = () => {
       });
     }
   }
-  
+
   return milestones.sort((a, b) => a.date - b.date);
 };
 
@@ -173,12 +173,12 @@ export const calculateClockAngle = (unit, value, maxValue) => {
 /**
  * Obtiene estadísticas adicionales
  */
-export const getStatistics = () => {
-  const totalDays = getTotalDays();
-  const elapsedDays = getElapsedDays();
-  const remainingDays = getRemainingDays();
-  const percentage = calculatePercentage();
-  
+export const getStatistics = (targetDate = DEFAULT_TARGET_DATE, startDate = DEFAULT_START_DATE) => {
+  const totalDays = getTotalDays(targetDate, startDate);
+  const elapsedDays = getElapsedDays(startDate);
+  const remainingDays = getRemainingDays(targetDate);
+  const percentage = calculatePercentage(targetDate, startDate);
+
   return {
     totalDays,
     elapsedDays,
@@ -193,15 +193,15 @@ export const getStatistics = () => {
 /**
  * Genera datos para el calendario
  */
-export const getCalendarData = () => {
+export const getCalendarData = (targetDate = DEFAULT_TARGET_DATE) => {
   const now = new Date();
-  const target = new Date(TARGET_DATE);
+  const target = new Date(targetDate);
   const days = [];
-  
+
   // Generar días desde ahora hasta la fecha objetivo
   const currentDate = new Date(now);
   currentDate.setHours(0, 0, 0, 0);
-  
+
   while (currentDate <= target) {
     days.push({
       date: new Date(currentDate),
@@ -213,23 +213,22 @@ export const getCalendarData = () => {
       isToday: currentDate.toDateString() === now.toDateString(),
       isTarget: currentDate.toDateString() === target.toDateString()
     });
-    
+
     currentDate.setDate(currentDate.getDate() + 1);
   }
-  
+
   return days;
 };
 
 /**
  * Calcula el tiempo en formato de reloj digital
  */
-export const getDigitalTime = () => {
-  const timeLeft = calculateTimeLeft();
+export const getDigitalTime = (targetDate = DEFAULT_TARGET_DATE) => {
+  const timeLeft = calculateTimeLeft(targetDate);
   return {
-    days: String(timeLeft.días).padStart(3, '0'),
-    hours: String(timeLeft.horas).padStart(2, '0'),
-    minutes: String(timeLeft.minutos).padStart(2, '0'),
-    seconds: String(timeLeft.segundos).padStart(2, '0')
+    days: String(timeLeft.días || 0).padStart(3, '0'),
+    hours: String(timeLeft.horas || 0).padStart(2, '0'),
+    minutes: String(timeLeft.minutos || 0).padStart(2, '0'),
+    seconds: String(timeLeft.segundos || 0).padStart(2, '0')
   };
 };
-

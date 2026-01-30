@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
 import { getDigitalTime } from '../utils/countdownUtils';
 
-const CountdownDigitalClock = () => {
-  const digitalTime = useMemo(() => getDigitalTime(), []);
+const CountdownDigitalClock = ({ targetDate }) => {
+  const digitalTime = useMemo(() => getDigitalTime(targetDate), [targetDate]);
 
   return (
     <div 

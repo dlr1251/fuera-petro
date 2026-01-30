@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
 import { calculateTimeLeft, getTotalDays } from '../utils/countdownUtils';
 
-const CountdownProgressBars = ({ timeLeft }) => {
-  const totalDays = useMemo(() => getTotalDays(), []);
+const CountdownProgressBars = ({ timeLeft, targetDate, startDate }) => {
+  const totalDays = useMemo(() => getTotalDays(targetDate, startDate), [targetDate, startDate]);
   
   const units = useMemo(() => [
     { key: 'años', label: 'Años', max: 4, color: 'var(--accent-cyan)' },
