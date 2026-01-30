@@ -1,112 +1,17 @@
 /* ============================================
-   COUNTDOWN BASE STYLES
+   COUNTDOWN BASE STYLES - Mobile First
    ============================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
 /* ============================================
-   CSS CUSTOM PROPERTIES (VARIABLES)
+   EXTRA CSS CUSTOM PROPERTIES
+   (Only values NOT already in global.css)
    ============================================ */
 
 :root {
-  /* Spacing */
-  --space-1: 0.25rem;
-  --space-1.5: 0.375rem;
-  --space-2: 0.5rem;
-  --space-2.5: 0.625rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
   --space-7: 1.75rem;
-  --space-8: 2rem;
-  --space-10: 2.5rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --space-20: 5rem;
-
-  /* Typography */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
-  --text-7xl: 4.5rem;
-
-  /* Font weights */
-  --font-weight-normal: 400;
   --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-
-  /* Letter spacing */
-  --tracking-tight: -0.025em;
-  --tracking-normal: 0;
-  --tracking-wide: 0.025em;
-  --tracking-wider: 0.05em;
-
-  /* Line heights */
-  --leading-tight: 1.25;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.625;
-
-  /* Border radius */
-  --radius-sm: 0.125rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
-  --radius-full: 9999px;
-
-  /* Transitions */
-  --transition-fast: 150ms ease-out;
-  --transition-base: 200ms ease-out;
-  --transition-slow: 300ms ease-out;
-
-  /* Colors */
-  --text-primary: #ffffff;
-  --text-secondary: #e2e8f0;
-  --text-tertiary: #94a3b8;
-
-  /* Accent colors */
-  --accent-cyan: #06b6d4;
-  --accent-cyan-light: #22d3ee;
-  --accent-aqua: #0ea5e9;
-  --accent-aqua-light: #38bdf8;
-  --accent-orange: #f97316;
-  --accent-orange-light: #fb923c;
-  --accent-emerald: #10b981;
-  --accent-emerald-light: #34d399;
-  --accent-red: #ef4444;
-  --accent-red-light: #f87171;
-  --accent-yellow: #eab308;
-  --accent-yellow-light: #facc15;
-
-  /* Glassmorphism */
-  --glass-bg: rgba(255, 255, 255, 0.1);
-  --glass-border: rgba(255, 255, 255, 0.2);
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-
-  /* Gradients */
-  --gradient-start: #0ea5e9;
-  --gradient-mid: #06b6d4;
-  --gradient-accent: #f97316;
-  --gradient-end: #1e293b;
-
-  /* Font family */
-  --font-family-primary: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* ============================================
@@ -114,101 +19,48 @@
    ============================================ */
 
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.02);
-  }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.02); }
 }
 
 @keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
 }
 
 @keyframes gradientShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 @keyframes numberFlip {
-  0% {
-    transform: rotateX(0deg);
-  }
-  50% {
-    transform: rotateX(90deg);
-  }
-  100% {
-    transform: rotateX(0deg);
-  }
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
 }
 
 @keyframes formatFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes dropdownSlideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ============================================
-   MAIN CONTAINER
+   MAIN CONTAINER - Mobile First
    ============================================ */
 
 .countdown-container {
@@ -216,16 +68,13 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 60vh;
-  padding: var(--space-6);
+  padding: var(--space-4) var(--space-3);
   position: relative;
   overflow: hidden;
   font-family: var(--font-family-primary);
   background: rgba(255, 255, 255, 0.03);
-  border-radius: var(--radius-xl);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   margin: 0 auto;
   max-width: 800px;
   width: 100%;
@@ -238,9 +87,7 @@
   padding: var(--space-4);
   background: rgba(255, 255, 255, 0.03);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: var(--shadow-glass);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   margin: 0 auto;
   max-width: 600px;
   width: 100%;
@@ -277,41 +124,34 @@
   bottom: 0;
   background: radial-gradient(
     circle at 20% 50%,
-    rgba(14, 165, 233, 0.12) 0%,
+    rgba(14, 165, 233, 0.1) 0%,
     transparent 50%
   ),
   radial-gradient(
     circle at 80% 80%,
-    rgba(6, 182, 212, 0.08) 0%,
+    rgba(6, 182, 212, 0.06) 0%,
     transparent 50%
-  ),
-  radial-gradient(
-    circle at 50% 20%,
-    rgba(249, 115, 22, 0.06) 0%,
-    transparent 40%
   );
   z-index: -1;
 }
 
 /* ============================================
-   TITLE
+   TITLE - Mobile First
    ============================================ */
 
 .countdown-title {
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   font-weight: var(--font-weight-bold);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
   text-align: center;
   color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-tight);
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
-  animation: fadeInUp 0.8s ease-out;
-  will-change: transform, opacity;
+  animation: fadeInUp 0.6s ease-out;
 }
 
 .countdown-title-compact {
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-weight: var(--font-weight-bold);
   color: var(--text-primary);
   margin-bottom: var(--space-3);
@@ -327,8 +167,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 200px;
-  margin-bottom: var(--space-4);
+  min-height: 120px;
+  margin-bottom: var(--space-3);
 }
 
 .countdown-display-wrapper-compact {
@@ -339,14 +179,14 @@
 }
 
 .countdown-timer-compact {
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   color: var(--text-secondary);
   text-align: center;
 }
 
 .format-transition-container {
   width: 100%;
-  animation: formatFadeIn 0.4s ease-out;
+  animation: formatFadeIn 0.3s ease-out;
 }
 
 .countdown-display-wrapper > div {
@@ -357,7 +197,7 @@
 }
 
 /* ============================================
-   TIME SEGMENTS (Glassmorphism Cards)
+   TIME SEGMENTS - Mobile First
    ============================================ */
 
 .time-segment {
@@ -365,73 +205,36 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 80px;
-  padding: var(--space-4) var(--space-3);
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-glass),
-    0 8px 32px 0 rgba(31, 38, 135, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  transition: all var(--transition-base);
+  min-width: 68px;
+  padding: var(--space-3) var(--space-2);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
   position: relative;
   overflow: hidden;
-  will-change: transform;
-}
-
-.time-segment::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.1),
-    transparent
-  );
-  transition: left 0.5s;
-}
-
-.time-segment:hover {
-  transform: translateY(-8px) scale(1.05);
-  box-shadow: var(--shadow-2xl),
-    0 12px 40px 0 rgba(31, 38, 135, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.time-segment:hover::before {
-  left: 100%;
 }
 
 .time-segment:active {
-  transform: translateY(-4px) scale(1.02);
+  transform: scale(0.97);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .time-value {
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   font-weight: var(--font-weight-bold);
   color: var(--text-primary);
   line-height: var(--leading-tight);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  transition: all var(--transition-fast);
   display: inline-block;
-  will-change: transform;
 }
 
 .time-label {
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-normal);
-  color: var(--text-secondary);
-  margin-top: var(--space-2);
+  color: var(--text-tertiary);
+  margin-top: var(--space-1);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wider);
-  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
 }
 
 /* ============================================
@@ -443,14 +246,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--space-8) var(--space-10);
-  border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-xl);
-  margin-bottom: var(--space-8);
-  min-width: 280px;
-  animation: fadeInUp 0.6s ease-out;
-  will-change: transform, opacity;
-  transition: all var(--transition-base);
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-4);
+  width: 100%;
+  animation: fadeInUp 0.4s ease-out;
+  transition: all var(--transition-fast);
   position: relative;
   overflow: hidden;
 }
@@ -465,23 +267,17 @@
   background: linear-gradient(
     45deg,
     transparent 30%,
-    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.08) 50%,
     transparent 70%
   );
-  animation: shimmer 3s infinite;
-}
-
-.time-format-segment:hover {
-  transform: scale(1.03);
-  box-shadow: var(--shadow-2xl);
+  animation: shimmer 4s infinite;
 }
 
 .time-text {
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-weight: var(--font-weight-normal);
   text-align: center;
   line-height: var(--leading-relaxed);
-  letter-spacing: var(--tracking-normal);
 }
 
 /* Color variants */
@@ -506,17 +302,16 @@
 }
 
 /* ============================================
-   TIMER DISPLAY
+   TIMER DISPLAY - Mobile First
    ============================================ */
 
 .countdown-timer {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-  animation: fadeInUp 1s ease-out 0.2s both;
-  will-change: transform, opacity;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  animation: fadeInUp 0.6s ease-out 0.1s both;
 }
 
 /* Animation classes */
@@ -525,5 +320,5 @@
 }
 
 .countdown-timer.animating .time-segment {
-  animation: pulse 0.6s ease-out;
+  animation: pulse 0.5s ease-out;
 }
